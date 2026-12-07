@@ -48,6 +48,7 @@ class DiskFormat:
             'gce': 'Gce',
             'vmdk': 'Vmdk',
             'ova': 'Ova',
+            'ova_powervs': 'OvaPowerVs',
             'vagrant_libvirt': 'VagrantLibVirt',
             'vagrant_virtualbox': 'VagrantVirtualBox',
             'base': 'Base',
@@ -84,6 +85,8 @@ class DiskFormat:
             gce_license_tag = xml_state.build_type.get_gcelicense()
             if gce_license_tag:
                 custom_args.update({'--tag': gce_license_tag})
+        elif name == 'ova' and DiskFormat._get_ovftype(xml_state) == 'powervs':
+            module_namespace = 'ova_powervs'
         elif name == 'vmdk' or name == 'ova':
             vmdisk_section = xml_state.get_build_type_vmdisk_section()
             if vmdisk_section:
@@ -116,3 +119,10 @@ class DiskFormat:
                 }
             )
         return custom_args, module_namespace
+
+    @staticmethod
+    def _get_ovftype(xml_state: XMLState) -> Optional[str]:
+        machine_section = xml_state.get_build_type_machine_section()
+        if machine_section:
+            return machine_section.get_ovftype()
+        return None

@@ -5886,7 +5886,10 @@ called Open Virtual Appliance(OVA). The standard describes
 major components associated with a disk image. The exact
 specification depends on the product using the format
 and is specified in KIWI as the OVF type.</a:documentation>
-        <value>vmware</value>
+        <choice>
+          <value>vmware</value>
+          <value>powervs</value>
+        </choice>
       </attribute>
     </define>
     <define name="k.machine.HWversion.attribute">

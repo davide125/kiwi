@@ -104,6 +104,27 @@ class TestDiskFormat:
             {'adapter_type=controller': None, 'subformat=disk-mode': None},
         )
 
+    @patch('kiwi.storage.subformat.ova.DiskFormatOva')
+    def test_disk_format_ova_no_machine_section(self, mock_ova):
+        self.xml_state.get_build_type_machine_section = Mock(return_value=None)
+        self.xml_state.get_build_type_vmdisk_section = Mock(return_value=None)
+        DiskFormat.new('ova', self.xml_state, 'root_dir', 'target_dir')
+        mock_ova.assert_called_once_with(
+            self.xml_state, 'root_dir', 'target_dir', {}
+        )
+
+    @patch('kiwi.storage.subformat.ova_powervs.DiskFormatOvaPowerVs')
+    def test_disk_format_ova_powervs(self, mock_ova_powervs):
+        machine = Mock()
+        machine.get_ovftype = Mock(return_value='powervs')
+        self.xml_state.get_build_type_machine_section = Mock(
+            return_value=machine
+        )
+        DiskFormat.new('ova', self.xml_state, 'root_dir', 'target_dir')
+        mock_ova_powervs.assert_called_once_with(
+            self.xml_state, 'root_dir', 'target_dir', {}
+        )
+
     @patch('kiwi.storage.subformat.oci.DiskFormatOci')
     def test_disk_format_oci(self, mock_oci):
         DiskFormat.new('oci:raw', self.xml_state, 'root_dir', 'target_dir')

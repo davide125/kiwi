@@ -94,6 +94,7 @@ framework, see:
 * :ref:`setup_for_ec2`
 * :ref:`setup_for_azure`
 * :ref:`setup_for_gce`
+* :ref:`setup_for_powervs`
 
 For information on how to set up a Vagrant system, see :ref:`setup_vagrant`.
 
@@ -165,7 +166,11 @@ The following attributes are supported by the `machine` element:
   standard for describing virtual appliances and distributing them in an archive
   called an Open Virtual Appliance (OVA). The standard describes the major
   components associated with a disk image. The exact specification depends on
-  the product using the format. Supported value is `vmware`.
+  the product using the format. Supported values are `vmware`, which is the
+  default, and `powervs`. With `powervs`, the `ova` format creates an archive
+  for IBM Cloud Power Virtual Server, see :ref:`setup_for_powervs`. Apart
+  from `guestOS`, the other attributes and child elements of the `machine`
+  element are not used in this case.
 
 - `HWversion`: The virtual machine's hardware version (`vmdk` and `ova`
   formats only); refer to VMware documentation for further
@@ -184,6 +189,8 @@ The following attributes are supported by the `machine` element:
   For instance, the correct value for Ubuntu 64-bit is "ubuntu-64", but not
   "ubuntu64Guest". See GUEST_OS_KEY_MAP in guest_os_tables.h at
   https://github.com/vmware/open-vm-tools for another guestOS values.
+  For the `powervs` OVF type, the valid values are `rhel`, `coreos` and
+  `sles`, see :ref:`setup_for_powervs`.
 
 - `min_memory`: The virtual machine's minimum memory in MB (`ova` format
   only).

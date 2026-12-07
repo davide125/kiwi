@@ -284,6 +284,8 @@ class ResultBundleTask(CliTask):
             extension = f'{".".join(result_file.filename.split(".")[-2:])}'
         elif '.tar.' in result_file.filename:
             extension = f'tar.{result_file.filename.split(".").pop()}'
+        elif result_file.filename.endswith('.ova.gz'):
+            extension = 'ova.gz'
         else:
             extension = result_file.filename.split('.').pop()
         if bundle_file_format_name and result_file.filename.endswith(

@@ -23,6 +23,7 @@ Examples
    example_use_cases/disk_setup_for_ec2
    example_use_cases/disk_setup_for_azure
    example_use_cases/disk_setup_for_google
+   example_use_cases/disk_setup_for_powervs
    example_use_cases/disk_setup_for_vagrant
    example_use_cases/disk_setup_for_luks
    example_use_cases/disk_ramdisk_deployment

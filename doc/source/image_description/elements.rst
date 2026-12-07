@@ -1127,7 +1127,9 @@ format="format_name":
   supported format names are:
 
    * `gce`: Google Compute Engine image format.
-   * `ova`: Open Virtualization Format Archive.
+   * `ova`: Open Virtualization Format Archive. The target platform
+     is selected by the `ovftype` attribute of the `machine` element,
+     see :ref:`disk-the-machine-element`.
    * `qcow2`: QEMU Copy-On-Write version 2.
    * `vagrant`: Vagrant box format (tar.gz).
    * `vmdk`: VMware Virtual Machine Disk.

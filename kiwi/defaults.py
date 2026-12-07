@@ -1453,6 +1453,7 @@ class Defaults:
             'qcow2',
             'vmdk',
             'ova',
+            'ova.gz',
             'meta',
             'vmx',
             'vhd',
